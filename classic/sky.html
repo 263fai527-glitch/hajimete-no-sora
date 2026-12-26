@@ -26341,7 +26341,7 @@ function publicName(t){
  for(let i=names.length-1;i>0;i--){const j=rand(i+1);[names[i],names[j]]=[names[j],names[i]]}
  const memo=balanceRev()?cleanWandMemo(s.wandMemos?.[t]):"";
  const index=[...WANDS].indexOf(t);
- const alias=names[index];
+ const alias=names[index]||"黄色い杖";
  return alias+(memo?"［"+memo+"］":"");
 }
 function itemLabel(t,i){if(isPot251(t))return potName251(t,itemUnits(t)?.[i]?.pot251);const v=itemValue(t,i);return publicName(t)+(tracked(t)?(WANDS.has(t)?wandUsesLabel(v):v?"＋"+v:""):"")+stampTag(stampIn(t,i))}
@@ -27035,7 +27035,7 @@ function releaseProjectile(mode,dx,dy){
  if(foeCounterplay()&&e.type==="wisp"&&Object.hasOwn(GHOST_GRASS,t)){
   tick(nameItem[t]+"が"+foeName(e)+"に効いた。 "+shotDamage215(e,GHOST_GRASS[t],beat),beat);return
  }
- if(mealPower(t)){
+ if(mealPower(t)||t==="dizzyherb"){
   const effect=throwMeal212(t,e,beat);
   if(effect){tick(effect,beat);return}
  }
