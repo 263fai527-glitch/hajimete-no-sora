@@ -5852,6 +5852,12 @@ body:has(#dialog:is([open],.leaving255) .town-window .speech-line) #town #lake-c
 #front-door #first-road:not([hidden]):before,#front-door #first-road[hidden]+#entrance:not([hidden]):before,#front-door #title-new.fresh-start:before{content:"";position:absolute;left:13px;top:50%;transform:translateY(-50%);border-left:8px solid #f4d58a;border-top:5px solid transparent;border-bottom:5px solid transparent}
 #front-door .lobby-start button:active{filter:brightness(1.25);transform:translateY(1px)}
 #front-door .lobby-start button:focus-visible{outline:2px solid #ffe5ac;outline-offset:2px}
+/* v325: the record on its way to another place. */
+#dialog .skybox .move325{display:grid;gap:10px}
+#dialog .skybox .move325 p{margin:0;line-height:1.6}
+#dialog .skybox .move325 textarea{box-sizing:border-box;width:100%;height:96px;padding:9px 10px;resize:none;border:1px solid #8c93b8;border-radius:8px;background:#0d1022;color:#eef0e2;font:400 16px/1.4 var(--ui-type);-webkit-user-select:text;user-select:text}
+#dialog .skybox .move325 .said325{min-height:1.6em;color:#ffe3a3}
+#dialog .skybox .move325 button[hidden],#dialog .skybox .move325 textarea[hidden]{display:none}
 #front-door .lobby-start #title-settings271{font-size:clamp(16px,4.5vw,20px)}
 @media(max-height:540px) and (orientation:portrait){#front-door .game-name{top:12px}#front-door .game-name h1{font-size:clamp(28px,8.6vw,38px);margin-top:4px}#front-door .title-hero271{height:clamp(59px,36%,105px);bottom:8%}#front-door .lobby-start{padding-bottom:8px;gap:6px}#front-door #first-road{min-height:50px}}
 @media(orientation:landscape) and (max-height:600px){#front-door:not([hidden]){max-width:100%;flex-direction:row;align-items:stretch;justify-content:stretch}#front-door .lookout{height:100%;flex:1 1 58%;width:auto}#front-door .lookout:after{background:linear-gradient(90deg,transparent 70%,#0a1425 100%),linear-gradient(180deg,#0a1e3877,transparent 42%,#0a142580)}#front-door .game-name{top:24px}#front-door .game-name h1{font-size:clamp(28px,5vw,42px)}#front-door .title-hero271{height:34%;bottom:9%}#front-door .lobby-start{flex:0 0 35%;align-self:center;width:35%;padding:0 16px 0 0;margin:0 0 0 0;gap:8px}}
@@ -18068,15 +18074,83 @@ function askNewGame242(bank,enter){
   }
  })
 }
+// The whole record as one line of words: village, friends, journeys under way and settings. It is packed and carries its own check,
+// so a copy that lost its end is noticed. Only from the title, where nothing in the game is still writing.
+const MOVE325="はじめての空の記録｜";
+const recordNames325=()=>(window.soraShelf?.names?.()??Object.keys(window["localStorage"])).filter(k=>k.startsWith("sora-")&&!k.startsWith("sora-shelf")).sort();
+const through325=async(bytes,way)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(way)).arrayBuffer());
+async function packRecord325(){
+ const all={};for(const k of recordNames325())all[k]=localStorage.getItem(k);
+ const z=await through325(new TextEncoder().encode(JSON.stringify({v:1,at:Date.now(),all})),new CompressionStream("gzip"));
+ let b="";for(let i=0;i<z.length;i+=8192)b+=String.fromCharCode(...z.subarray(i,i+8192));
+ return MOVE325+btoa(b)+"｜"
+}
+async function readRecord325(text){
+ const m=/はじめての空の記録｜([A-Za-z0-9+/=\s]+)(｜?)/.exec(text||"");if(!m)return {why:"「はじめての空」の記録ではないようです。"};
+ try{
+  const b=atob(m[1].replace(/\s/g,"")),o=JSON.parse(new TextDecoder().decode(await through325(Uint8Array.from(b,c=>c.charCodeAt(0)),new DecompressionStream("gzip"))));
+  if(o?.v===1&&typeof o.all?.[BANK_KEY]==="string"&&JSON.parse(o.all[BANK_KEY]))return o;
+ }catch{}
+ return {why:"記録の文字が、途中で切れています。もう一度、写し直してください。"}
+}
+function recordFacts325(text,at){
+ const out=[];
+ try{
+  const b=JSON.parse(text||"{}"),run=Object.entries(b.runs||{}).find(([,r])=>r&&!r.end);out.push("村Lv "+((b.town?.level??0)+1));
+  if(run)out.push(["空への道","天蓋の獄","滝の洞窟","古の鐘楼"][run[0]]+"　"+(run[1].floor+1)+"階の途中")
+ }catch{}
+ if(at){const d=new Date(at);out.push((d.getMonth()+1)+"月"+d.getDate()+"日 "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")+"に写した記録")}
+ return out.join("・")
+}
+function moveRecord325(){
+ let words="";
+ skyBox("記録の引っ越し",'<section class="move325"><p>村も仲間も冒険の途中も、まるごと別の場所の「はじめての空」へ移せます。</p>'+skyBtn("move-out325","1　ここの記録を写す")+'<textarea id="move-words325" readonly hidden></textarea>'+skyBtn("move-in325","2　写した記録を受け取る")+'<p class="said325" id="move-said325" role="status"></p>'+skyBtn("move-back325","戻る")+'</section>',()=>{
+  const say=t=>{$("move-said325").textContent=t},out=$("move-out325"),box=$("move-words325"),done=()=>say("写しました。移す先で「設定」→「記録の引っ越し」→「写した記録を受け取る」を選んでください。");
+  out.disabled=true;
+  packRecord325().then(t=>{words=t;out.disabled=false},()=>say("この端末では、記録を写せません。"));
+  skyBind("move-out325",()=>{
+   // Copied straight away, while the finger is still on the key: later a phone would refuse.
+   box.hidden=false;box.value=words;box.focus({preventScroll:true});box.select();box.setSelectionRange(0,words.length);
+   let ok=false;try{ok=document.execCommand("copy")}catch{}
+   if(ok){box.blur();box.hidden=true;done();return}
+   const byHand=()=>say("上の文字を長く押し、「すべてを選択」→「コピー」してください。");
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(words).then(()=>{box.blur();box.hidden=true;done()},byHand);else byHand()
+  });
+  skyBind("move-in325",takeRecord325);skyBind("move-back325",titleSettings271)
+ })
+}
+function takeRecord325(){
+ let got=null;
+ skyBox("記録を受け取る",'<section class="move325"><p>写した記録を、下の枠に貼り付けてください。</p><textarea id="move-words325" placeholder="ここを長く押して「ペースト」" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'+skyBtn("move-paste325","貼り付ける")+'<p class="said325" id="move-said325" role="status"></p>'+skyBtn("move-go325","この記録に置きかえる","prime")+skyBtn("move-back325","戻る")+'</section>',()=>{
+  const box=$("move-words325"),go=$("move-go325"),paste=$("move-paste325"),say=t=>{$("move-said325").textContent=t};go.hidden=true;paste.hidden=!navigator.clipboard?.readText;
+  const look=async()=>{
+   got=null;go.hidden=true;if(!box.value.trim()){say("");return}
+   const o=await readRecord325(box.value);if(o.why){say(o.why);return}
+   got=o;const now=localStorage.getItem(BANK_KEY);say(recordFacts325(o.all[BANK_KEY],o.at)+"です。"+(now?"ここにある記録（"+recordFacts325(now)+"）は、消えます。":""));go.hidden=false
+  };
+  box.oninput=look;
+  skyBind("move-paste325",()=>navigator.clipboard.readText().then(t=>{box.value=t;look()},()=>say("枠の中を長く押して、「ペースト」を選んでください。")));
+  skyBind("move-go325",()=>{
+   if(!got)return;go.disabled=true;
+   if(window.soraShelf?.replace){soraShelf.replace(got.all);return}
+   const store=window["localStorage"],old={};for(const k of recordNames325()){old[k]=store.getItem(k);store.removeItem(k)}
+   try{for(const [k,v] of Object.entries(got.all))if(k.startsWith("sora-"))localStorage.setItem(k,v)}
+   catch{for(const k of recordNames325())store.removeItem(k);for(const k in old)localStorage.setItem(k,old[k]);go.disabled=false;say("この端末には、入りきりませんでした。いままでの記録は、そのままです。");return}
+   location.reload()
+  });
+  skyBind("move-back325",moveRecord325)
+ })
+}
 // The title settings dialog keeps the old audio, help and fullscreen actions.
 function titleSettings271(){
  if($("front-door").hidden||!$("game").hidden)return;
  const fullscreen=$("screen-title");
- const buttons=skyBtn("title-help271","遊び方")+
+ const buttons=skyBtn("title-help271","遊び方")+skyBtn("title-move325","記録の引っ越し")+
    (fullscreen.hidden?"":skyBtn("title-full271",fullscreen.textContent||"全画面"));
  skyBox("設定",skyAudio.rows()+speedRows312()+buttons,()=>{
   skyAudio.inputs(titleSettings271);bindSpeed312(titleSettings271);
   skyBind("title-help271",()=>skyManual());
+  skyBind("title-move325",moveRecord325);
   skyBind("title-full271",()=>{closeDialog();fullscreen.click()});
  });
 }
