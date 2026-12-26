@@ -7784,7 +7784,7 @@ const media224={
  "edge328-41.webp": "./art/edge328-41-2ccc106f91c0.webp",
  "ground328-42.webp": "./art/ground328-42-2abb1adefed1.webp",
  "edge328-42.webp": "./art/edge328-42-3acf4718deb1.webp",
- "ground328-43.webp": "./art/ground328-43-e4db420621d7.webp",
+ "ground328-43.webp": "./art/ground328-43-23f9b845f189.webp",
  "edge328-43.webp": "./art/edge328-43-30366f3e0d90.webp",
  "ground328-44.webp": "./art/ground328-44-e2ed85c52be4.webp",
  "edge328-44.webp": "./art/edge328-44-f976fd92c9f3.webp",
@@ -16762,7 +16762,7 @@ const pals323=(()=>{
   if(still())return at0;const fall=B(560),run0=at0+B(360),q=spot324(.80),d=q.x<s.p.x?3:5,fw=d===3?1:-1,go=run0+B(170),ms=B(760),pour=go+ms*.52,rise=go+ms*.80,up=rise+B(360),h=hitMovies.findLast(h=>h.id==="hero"&&h.dead);
   if(h){h.rise324=t=>t<at0+fall?clamp01((t-at0)/fall)*.80:t<rise?.80:.80*(1-sm((t-rise)/B(360)));h.end=h.lock=up+B(40);h.dissolveAt306=undefined}
   call3(0);guest324("rio",{at:run0},{x:q.x,y:q.y,d,until:up+B(420),route:t=>{const z=out3(clamp01((t-run0)/B(230)));return {x:q.x-fw*.9*(1-z),y:q.y,walk:z<.98?1:0,phase:z*1.6,dx:fw,dy:z<1?0:1}},play:t=>["brew324",.34+.62*clamp01((t-go)/ms)]});
-  sound("shed_flesh",at0+fall*.8,.4,s.p.x,.7,s.p.y);for(let i=0;i<3;i++)sound("wood"+i,run0+B(70*i),.3,q.x,1.4,q.y);sound("drink",go+ms*.10,.8,q.x,1.2,q.y);sound("splash",pour,.4,s.p.x,1.5,s.p.y);sound("complete",rise,.8,s.p.x,1.1,s.p.y);
+  sound("fall",at0+fall*.8,.4,s.p.x,.7,s.p.y);for(let i=0;i<3;i++)sound("wood"+i,run0+B(70*i),.3,q.x,1.4,q.y);sound("drink",go+ms*.10,.8,q.x,1.2,q.y);sound("splash",pour,.4,s.p.x,1.5,s.p.y);sound("complete",rise,.8,s.p.x,1.1,s.p.y);
   fx3(2,pour-B(60),B(420),(g0,z,t,pos,T)=>{const [x,y]=pos(q),[X,Y]=pos(stand);for(let j=0;j<8;j++){const w=z*1.75-j*.105;if(w<=0||w>=1)continue;const S=T*(.10+.02*(j%2));put3(g0,dewPiece(),mix(x+T*(.5+fw*.60),X+T*(.5-fw*.05),w),mix(y+T*.30,Y+T*.72,w)-T*.26*hump(w),S,S*1.4,-fw*(1.1-1.0*w),1-sm((w-.86)/.14))}});
   fx3(0,rise-B(80),B(760),(g0,z,t,pos,T)=>{const [X,Y]=pos(stand),al=Math.min(1,z*6)*(1-sm((z-.45)/.55)),w=T*(.26+.30*out3(z)),G=g0.createLinearGradient(0,Y-T*2.6,0,Y+T*.9);G.addColorStop(0,"#ff9fc000");G.addColorStop(.55,"#ffc3d888");G.addColorStop(1,"#fff2dcee");g0.globalAlpha=al;g0.fillStyle=G;g0.beginPath();g0.moveTo(X+T*.5-w*.7,Y-T*2.6);g0.lineTo(X+T*.5+w*.7,Y-T*2.6);g0.lineTo(X+T*.5+w,Y+T*.84);g0.lineTo(X+T*.5-w,Y+T*.84);g0.closePath();g0.fill()});
   leaves(rise,B(760),15,.78);for(let i=0;i<2;i++)ring(s.p.x,s.p.y,rise+B(120*i),B(560),i?"#ffd6e4":"#ff8fb6",.3,1.7-.4*i,.08);show.mend?.(rise+B(120),hp);
@@ -17527,7 +17527,7 @@ const pals323=(()=>{
  show.twirl=(at0,n)=>{if(!still())whirl3={a:at0+B(60),b:at0+B(620),d:directionIndex(s.p.dx,s.p.dy),g,n}};
  const spin3=t=>{if(!whirl3||whirl3.g!==g||t<whirl3.a||t>whirl3.b)return null;const q=(t-whirl3.a)/(whirl3.b-whirl3.a),i=(whirl3.d+Math.floor(8*(whirl3.n?whirl3.n*sm(q):q)))%8;return dirs.find(d=>directionIndex(...d)===i)};
  // 夢食い: a dream is a small cloud with a moon in it. It drifts to the dream eater, and is gone.
- show.dream=(k,c,list,hit,hp)=>{call3(440);const p=open3(-.05,.64),F=enter(k,c,{size:.84,x:p.x,y:p.y,until:hit+B(640),mind:t=>t>c.at+B(210)&&t<hit?{aim:[s.p.dx,s.p.dy||1]}:null});sound("dragonbreath",c.at+B(200),.35,p.x,1.9,p.y);sound("bud",hit-B(60),.8,p.x,1.4,p.y);
+ show.dream=(k,c,list,hit,hp)=>{call3(440);const p=open3(-.05,.64),F=enter(k,c,{size:.84,x:p.x,y:p.y,until:hit+B(640),mind:t=>t>c.at+B(210)&&t<hit?{aim:[s.p.dx,s.p.dy||1]}:null});sound("herbbreath",c.at+B(200),.45,p.x,1.8,p.y);sound("bud",hit-B(60),.8,p.x,1.4,p.y);
   list.slice(0,8).forEach((e,i)=>{const q=cellAt(e),a=c.at+B(120+24*i),b=hit;fx3(2,a,b-a,(d,z,t,pos,T)=>{const [x0,y0]=pos(q),[x1,y1]=pos(F||p),w=sm((z-.30)/.70),x=mix(x0,x1,w)+T*.5+T*.10*Math.sin(z*9+i)*(1-w),y=mix(y0-T*.42,y1+T*.02,w)+T*.18-T*.16*hump(z),r=T*.27*Math.min(1,z*5)*(1-.62*sm((z-.72)/.28));
     for(const [u,v,m] of [[-.62,.12,.62],[.60,.14,.58],[0,-.16,.86],[-.24,.30,.6],[.26,.32,.58]]){d.fillStyle="#7a68b8";d.beginPath();d.arc(x+u*r,y+v*r+r*.08,r*m*1.08,0,TAU);d.fill()}for(const [u,v,m] of [[-.62,.12,.62],[.60,.14,.58],[0,-.16,.86],[-.24,.30,.6],[.26,.32,.58]]){d.fillStyle="#efe8ff";d.beginPath();d.arc(x+u*r,y+v*r,r*m,0,TAU);d.fill()}
     d.fillStyle="#ffd75e";d.beginPath();d.arc(x,y-r*.04,r*.40,0,TAU);d.fill();d.fillStyle="#efe8ff";d.beginPath();d.arc(x+r*.18,y-r*.12,r*.34,0,TAU);d.fill()})});
@@ -17884,7 +17884,7 @@ function advance(){
  g=s.maps[f]=skyFloor(s.seed,f,roadKey325(),s.falls,oldFalls(s),skyAscent());setupWardens();summonShrine();s.p={...g.south,dx:0,dy:-1};pals323.arrive();warmDungeon273();s.turn++;s.arrival=s.turn;
  s.msg="";spendTime();delete s.haste;delete s.stepped;
  if(s.end){log("力尽きた。");update();save();ending();return true}
- arriveFloor202();sound(door.swept325?"windfall":"stair",floorArrival202.time,.93);
+ arriveFloor202();sound(door.swept325?"gale":"stair",floorArrival202.time,.93);
  arriving198();if(door.swept325)log(sweptWords325(door.swept325));
  update();save();return true
 }
@@ -21411,7 +21411,7 @@ const drama324=(()=>{
     if(o>=1)stop()
    }}))return false;
   const m=now();if(gate){sound("latch",m+30,.8,null,.8);sound("stone1",m+300,.7,null,1);sound("stone3",m+470,.7,null,1)}
-  const at=m+G;if(n===2){sound("splash",at+40,.8,null,.7);sound("water",at+60,.8,null,.8)}else if(n===0){sound("wing",at+20,.8,null,.7);sound("windfall",at+30,.7,null,1)}else if(n===1)sound("links",at+20,.8,null,1.15);else if(n===4){sound("splash",at+10,.9,null,.55);sound("water",at+40,.8,null,.7);sound("low",at+60,.5,null,.6)}else{sound("sunder",at+10,.6,null,.55);sound("stone1",at+60,.6,null,.6)}
+  const at=m+G;if(n===2){sound("splash",at+40,.8,null,.7);sound("rush",at+60,.8,null,.8)}else if(n===0){sound("wing",at+20,.8,null,.7);sound("gale",at+30,.7,null,1)}else if(n===1)sound("links",at+20,.8,null,1.15);else if(n===4){sound("splash",at+10,.9,null,.55);sound("rush",at+40,.8,null,.7);sound("low",at+60,.5,null,.6)}else{sound("sunder",at+10,.6,null,.55);sound("stone1",at+60,.6,null,.6)}
   return true
  }
  // The floor's own title keeps its clock, but the curtain is what is seen of it.
@@ -22247,7 +22247,7 @@ function makeDizzy325(e,beat){
 function dizzies325(c,pos,T,t,hero=null){
  const K=pals323.kit325,crown=(x,y,up,k)=>{c.save();for(let i=0;i<4;i++){const a=t/(motionMode.matches?1e9:260)+i*TAU325/4+k,front=Math.sin(a)>0;c.globalAlpha=front?1:.55;c.save();c.translate(x+Math.cos(a)*T*.34,y-T*up+Math.sin(a)*T*.12);c.rotate(a);const r=T*(front?.155:.115);K.star4(c,0,0,r*1.45,"#7a3f06");K.star4(c,0,0,r,i%2?"#ffd93b":"#fff6c9");c.restore()}c.restore()};
  for(const e of g.enemies)if(e.hp>0&&reels325(e)&&foeSight(s.p).has(skyKey(e))){const d=walk?.mobs?.get(e.id),z=d&&walk?smoothstep(clamp01((t-walk.time)/walk.ms)):1,[x,y]=pos(d?{x:d.x+(e.x-d.x)*z,y:d.y+(e.y-d.y)*z}:e);crown(x+T*.5,y+T*.5,(SKY_CROWN[e.type]??.4)+.42,e.id)}
- if((s.dizzy325||0)>s.turn&&!s.end)crown(hero?.[0]??0,hero?.[1]??0,.62,0);else if(giddy328()&&!s.end&&hero)swirls328(c,hero[0],hero[1],T,t)
+ if((s.dizzy325||0)>s.turn&&!s.end)crown(hero?.[0]??0,hero?.[1]??0,.62,0);else if(giddy328()&&!s.end&&hero&&t>=(giddyAt328-t>5000?0:giddyAt328))swirls328(c,hero[0],hero[1],T,t)
 }
 const TAU325=Math.PI*2;
 // --- 聖域の巻物: nobody beside him dares to strike while he stands on it
@@ -22424,7 +22424,7 @@ let gustView325=null;
 function gustSign325(at,level,quake){
  if(!motionMode.matches){gustView325={floor:g,at,level,quake,ms:[1500,2200,1500][level-1]};requestPaint()}
  if(quake){sound("giant",at,.32+.22*level,null,.62);sound("low",at,.5+.16*level,null,.55);if(level>1)sound("crush",at+140,.35+.15*level,null,.7);if(level>2){sound("sunder",at+60,.9,null,.8);sound("fall",at+battlePaced312(260),.8)}}
- else{sound("gale",at,.42+.20*level,null,1.06-.10*level);if(level>1)sound("windfall",at+90,.5,null,.95);if(level>2)sound("wing",at+160,.7,null,.8)}
+ else{sound("gale",at,.42+.20*level,null,1.06-.10*level);if(level>1)sound("gale",at+90,.5,null,.80);if(level>2)sound("wing",at+160,.7,null,.8)}
 }
 const gustLive325=t=>!!(gustView325&&gustView325.floor===g&&t<gustView325.at+gustView325.ms||sweep325&&sweep325.floor===g&&t<sweep325.at+sweep325.ms);
 const quake325=t=>{const v=gustView325;if(!v||!v.quake||v.floor!==g)return [0,0];const q=(t-v.at)/v.ms;if(q<0||q>1)return [0,0];const k=[1.6,2.8,5][v.level-1]*Math.sin(Math.PI*Math.min(1,q*1.15))**.7;return [k*Math.sin(t*.083),k*.7*Math.sin(t*.107+1.3)]};
@@ -22494,12 +22494,13 @@ function spitMill328(e,impact){
 }
 // --- the dragonfly: rings of light, and he does not walk quite where he wants to
 const giddy328=()=>(s?.giddy328||0)>s?.turn;
+let giddyAt328=0; // from when on it is seen: not before the rings, or the turning floor, have reached him
 function rings328(e,n){
  const p=s.p,a=foeAttack(e,...towards325(e,p),p);a.mode="rings328";[e.dx,e.dy]=towards325(e,p);hold325(e,"rings",n?7:8);cancelHold();
  sound("wand",a.base,.5,e.x,1.5,e.y);sound("warp",a.impact,.7,p.x,1.4,p.y);
  if(!motionMode.matches){const K=K325(),B=battlePaced312;for(let i=0;i<4;i++)K.fx3(2,a.launch-B(90)+B(74*i),B(430),(c,q,t,pos,T)=>{const [x0,y0]=pos(e),[x1,y1]=pos(p),z=Math.min(1,q*1.25),x=x0+(x1-x0)*z+T*.5,y=y0+(y1-y0)*z+T*(.18+.24*z),r=T*(.16+.50*z);c.globalAlpha=(1-q)*.95;c.lineWidth=T*.075*(1-.5*q);for(let j=0;j<3;j++){c.strokeStyle=(i+j)%2?"#ffd45c":"#ff8ad2";c.beginPath();c.ellipse(x,y,r,r*.9,0,q*9+j*2.094,q*9+j*2.094+1.55);c.stroke()}})}
  if(pals323.safe()){log(foeName(e)+"が、尾で輪を描いた。");return}
- s.giddy328=s.turn+(n?8:6);log(foeName(e)+"が、尾で輪を描いた！ 目が回って、進む向きがときどきずれる。")
+ if(!giddy328())giddyAt328=motionMode.matches?0:a.impact;s.giddy328=s.turn+(n?8:6);log(foeName(e)+"が、尾で輪を描いた！ 目が回って、進む向きがときどきずれる。")
 }
 // One step in three goes a little to the side, if there is a side to go to.
 function slip328(d){
@@ -22516,13 +22517,13 @@ function mistCells328(e,dir=e.aim){
  const seen=new Set();return out.filter(([x,y])=>{const k=key(x,y);if(seen.has(k))return false;seen.add(k);return true})
 }
 function inhale328(e,dir){
- e.aim=dir;[e.dx,e.dy]=dir;hold325(e,"mist",4);cancelHold();const now=performance.now()+(walk?80:20);actorBeat(e.id,"ready",walk?80:20,{dx:dir[0]});sound("dragonbreath",now,.5,e.x,1.5,e.y);sound("warn",now,.8);
+ e.aim=dir;[e.dx,e.dy]=dir;hold325(e,"mist",4);cancelHold();const now=performance.now()+(walk?80:20);actorBeat(e.id,"ready",walk?80:20,{dx:dir[0]});sound("herbbreath",now,.6,e.x,1.5,e.y);sound("warn",now,.8);
  if(!motionMode.matches)K325().fx3(2,now,battlePaced312(520),(c,q,t,pos,T)=>{const [x,y]=pos({x:e.x+dir[0]*.42,y:e.y+dir[1]*.34}),K=K325();for(let i=0;i<11;i++){const z=(q*1.5+i/11)%1,a=i*2.399+q*2,r=T*(1.05-.95*z);c.globalAlpha=Math.min(1,z*3)*(1-q*q);K.star4(c,x+T*.5+Math.cos(a)*r+dir[0]*T*.5*(1-z),y+T*.36+Math.sin(a)*r*.7+dir[1]*T*.4*(1-z),T*(.05+.06*(1-z)),i%2?"#fff2b0":"#d9c8ff")}});
  log(foeName(e)+"が、息を吸った。次の手に、正面へ眠りの霧！")
 }
 function exhale328(e){
  const dir=e.aim,cells=mistCells328(e,dir),last=cells.at(-1)||[e.x,e.y],p=s.p,a=foeAttack(e,...dir,{x:e.x+dir[0]*Math.min(3,mistReach328(e)),y:e.y+dir[1]*Math.min(3,mistReach328(e))});e.aim=null;a.mode="mist328";a.tiles=cells;
- sound("dragonbreath",a.launch,.7,e.x,.8,e.y);if(!motionMode.matches)mistCloud328(cells,e,a.launch,a.impact-a.launch);
+ sound("mist",a.launch,.9,e.x,.8,e.y);if(!motionMode.matches)mistCloud328(cells,e,a.launch,a.impact-a.launch);
  const caught=cells.some(([x,y])=>at(p,x,y));if(!caught){if(seen325(e))log(foeName(e)+"が、眠りの霧を吐いた。");return}
  drowse328(3,foeName(e)+"の霧で、眠ってしまった！",a.impact)
 }
@@ -22622,7 +22623,7 @@ const SEA_TURN328={
 function seaStruck328(e,impact){
  const n=old325(e);
  if(e.type==="ricecake"&&n>1&&!e.halved328&&e.hp>1&&!bound325(e)){ // the oldest comes apart into two
-  const q=ring8325(e,q=>freeFor325(q)&&can(e.x,e.y,q.x-e.x,q.y-e.y))[0];if(!q)return "";e.halved328=1;const half=Math.ceil(e.hp/2);e.hp-=half;if(e.hp<1)e.hp=1;const b=skyEnemy("ricecake",{x:q.x,y:q.y},nextFoeId(),"patrol");shape325(b,n);Object.assign(b,{hp:half,halved328:1,offspring:true,xp:0,alert:8,track:{x:s.p.x,y:s.p.y},bellWokeAt:s.turn,dx:e.dx,dy:e.dy});g.enemies.push(b);actorBeat(b.id,"split",Math.max(0,(impact??performance.now())-performance.now())+battlePaced312(90),{from:{x:e.x,y:e.y}});sound("slime",impact,.7,e.x,1.3,e.y);return " 2つに分かれた！"}
+  const q=ring8325(e,q=>freeFor325(q)&&can(e.x,e.y,q.x-e.x,q.y-e.y))[0];if(!q)return "";e.halved328=1;const half=Math.ceil(e.hp/2);e.hp-=half;if(e.hp<1)e.hp=1;const b=skyEnemy("ricecake",{x:q.x,y:q.y},nextFoeId(),"patrol");shape325(b,n);Object.assign(b,{hp:half,halved328:1,offspring:true,xp:0,alert:8,track:{x:s.p.x,y:s.p.y},bellWokeAt:s.turn,dx:e.dx,dy:e.dy});g.enemies.push(b);actorBeat(b.id,"split",Math.max(0,(impact??performance.now())-performance.now())+battlePaced312(90),{from:{x:e.x,y:e.y}});sound("blob",impact,.7,e.x,1.3,e.y);return " 2つに分かれた！"}
  if(e.type==="goldlizard"&&n>1&&!e.shed328){ // the oldest leaves its tail behind
   const begin=(impact??performance.now())+battlePaced312(80);if(hop325(e,begin,2)){e.shed328=1;if(!motionMode.matches)K325().puff(e.prev?.x??e.x,e.prev?.y??e.y,begin,.9,"#ffe08a");return " 尾を残して、逃げた！"}}
  return ""
@@ -26822,7 +26823,7 @@ const swingTempo=w=>{const style=weaponStyle(w);return battleActor312(w==="starb
 const releasePoint=w=>{const style=weaponStyle(w);return w==="starblade"?.56:style==="axe"?.58:style==="spear"||style==="pike"?.47:style==="knife"?.40:.52};
 // What the blade drinks runs back along it, in drops.
 function drink328(e,n,at0){
- skyRestoreNumber(s.p,n,at0+battlePaced312(260));if(motionMode.matches)return;const p={x:s.p.x,y:s.p.y},q={x:e.x,y:e.y},K=K325();K.fx3(2,at0+battlePaced312(40),battlePaced312(300),(c,z,t,pos,T)=>{const [x0,y0]=pos(q),[x1,y1]=pos(p);for(let i=0;i<5;i++){const u=clamp01(z*1.5-i*.10);if(u<=0||u>=1)continue;const w=u*u*(3-2*u),x=x0+(x1-x0)*w+T*.5+Math.sin(i*2.4+u*3)*T*.13*(1-w),y=y0+(y1-y0)*w+T*.46-Math.sin(Math.PI*w)*T*.22;c.globalAlpha=.95;c.fillStyle=i%2?"#ff6a72":"#c81a34";c.beginPath();c.arc(x,y,T*(.052-.004*i),0,7);c.fill()}});sound("herb",at0+battlePaced312(230),.35,p.x,1.4,p.y)
+ skyRestoreNumber(s.p,n,at0+battlePaced312(260));if(motionMode.matches)return;const p={x:s.p.x,y:s.p.y},q={x:e.x,y:e.y},K=K325();K.fx3(2,at0+battlePaced312(40),battlePaced312(300),(c,z,t,pos,T)=>{const [x0,y0]=pos(q),[x1,y1]=pos(p);for(let i=0;i<5;i++){const u=clamp01(z*1.5-i*.10);if(u<=0||u>=1)continue;const w=u*u*(3-2*u),x=x0+(x1-x0)*w+T*.5+Math.sin(i*2.4+u*3)*T*.13*(1-w),y=y0+(y1-y0)*w+T*.46-Math.sin(Math.PI*w)*T*.22;c.globalAlpha=.95;c.fillStyle=i%2?"#ff6a72":"#c81a34";c.beginPath();c.arc(x,y,T*(.052-.004*i),0,7);c.fill()}});sound("bud",at0+battlePaced312(230),.35,p.x,1.4,p.y)
 }
 function swing(){
  if(!s||s.end||$("dialog").open)return;cancelHold();
@@ -27199,7 +27200,7 @@ function writable328(){const seen=new Set([...Object.keys(KIND328).filter(k=>KIN
 function writeBlank328(index,source){
  const list=writable328();if(!list.length){s.msg="まだ、書ける巻物を知らない。";update();return}
  const available=()=>!s.end&&!heroSleep212()&&(source?source.type==="blankscroll"&&feetAvailable(source):!!s.inv.blankscroll);
- modal("白紙の巻物",'<p>書いた名前の巻物になる。</p><div class="options identify210">'+list.map(k=>'<button id="write-'+k+'">'+nameItem[k]+'</button>').join("")+'</div>',()=>{for(const k of list)$("write-"+k).onclick=()=>{if(!available())return;const u=payItem("blankscroll",index,source);if(!u)return;closeDialog();if(source)g.items.push({type:k,x:source.x,y:source.y});else putItem(k);actorBeat("hero","scroll",0,{item:"blankscroll"});if(mystic328())(s.identified??={})[k]=true;sound("write",performance.now()+(motionMode.matches?0:battlePaced312(120)),.8);tick("白紙の巻物に書いた。"+nameItem[k]+"になった。")}})
+ modal("白紙の巻物",'<p>書いた名前の巻物になる。</p><div class="options identify210">'+list.map(k=>'<button id="write-'+k+'">'+nameItem[k]+'</button>').join("")+'</div>',()=>{for(const k of list)$("write-"+k).onclick=()=>{if(!available())return;const u=payItem("blankscroll",index,source);if(!u)return;closeDialog();if(source)g.items.push({type:k,x:source.x,y:source.y});else putItem(k);actorBeat("hero","scroll",0,{item:"blankscroll"});if(mystic328())(s.identified??={})[k]=true;sound("paper",performance.now()+(motionMode.matches?0:battlePaced312(120)),.8);tick("白紙の巻物に書いた。"+nameItem[k]+"になった。")}})
 }
 function useItem(type,index=0,fromPack=false,source=null,eatSeed=false){
  if(masked328(type))return tryUnknown328(type,index,fromPack,source,eatSeed);
@@ -27964,7 +27965,7 @@ function plate328(q,at0){ // the plate goes round under his feet
 function gasTrap328(q,impact){const when=motionMode.matches?impact??performance.now():trapAt325(impact);vent328(q,when);const is=lull328(4,motionMode.matches?null:when+battlePaced312(160));return "眠りガスの罠！ "+(is===true?"3手、動けない。":is||"")}
 function spinTrap328(q,impact){
  const when=motionMode.matches?impact??performance.now():trapAt325(impact),p=s.p;plate328(q,when);cancelHold();if(pals323.safe())return "床が回った！";
- s.giddy328=Math.max(s.giddy328||0,s.turn+7);const [dx,dy]=dirs[combatRoll(3282,p)(8)];pals323.show.twirl?.(when,3);p.dx=dx;p.dy=dy;return "回転床だ！ 目が回って、進む向きがときどきずれる。"
+ if(!giddy328())giddyAt328=motionMode.matches?0:when;s.giddy328=Math.max(s.giddy328||0,s.turn+7);const [dx,dy]=dirs[combatRoll(3282,p)(8)];pals323.show.twirl?.(when,3);p.dx=dx;p.dy=dy;return "回転床だ！ 目が回って、進む向きがときどきずれる。"
 }
 function trapFoe328(e,q,impact,hidden){
  const beat=impact??performance.now()+battlePaced312(60);if(q.type==="spin"){plate328(q,beat);const text=makeDizzy325(e,beat+battlePaced312(300));return hidden?"":text}
@@ -30982,6 +30983,7 @@ function seaTerrain328(page,reg,trail){
  const slab=(x,y)=>{
   const q=SEA_SLABS328[reg];let a=(x+ox)&3,b=(y+oy)&3;
   if(q){const deco=!((x*2+y*3+(s.seed>>>5))%5)&&seaDice328(x,y,1)<.42&&at(x,y)!==7,list=q[deco?1:0];[a,b]=list[Math.floor(seaDice328(x,y,2)*list.length)]}
+  else if(reg===3&&a===1&&!b&&seaDice328(x,y,3)<.26&&at(x,y)!==7)a=9; // a round shell in the rock, once in a while
   c.drawImage(mat,a*U,b*U,U,U,x*U,y*U,U,U)
  };
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -46493,7 +46495,7 @@ Object.assign(SKY_BODY,{
  ricecake:[1420,"stamp",.40,.052,.030,.70,"cloth"],goldlizard:[820,"scout",.34,.050,.030,.56,"iron"]
 });
 Object.assign(SKY_CROWN,{millfrog:.56,spinfly:.74,dreamtapir:.44,ricecake:.40,goldlizard:.50});
-Object.assign(SKY_GESTURE,{millfrog:"stamp",spinfly:"bite",dreamtapir:"claw",ricecake:"stamp",goldlizard:"bite"});
+Object.assign(SKY_GESTURE,{millfrog:"crush",spinfly:"bite",dreamtapir:"claw",ricecake:"cap",goldlizard:"bite"});
 Object.assign(FOE_MOVEMENT,{millfrog:["石臼をゆらして跳ねる",260],spinfly:["羽をふるわせて漂う",190],dreamtapir:["のっそり歩く",280],ricecake:["紙に乗ってすべる",210],goldlizard:["2本足でかけ抜ける",120]});
 AIR_GAIT.add("spinfly");
 Object.assign(FOE_GAIT,{millfrog:[.60,.22,.10,.16,.04,0],spinfly:[.56,.10,.12,.10,.06,0],dreamtapir:[.52,.08,.12,.07,.04,1.2],ricecake:[.46,.06,.10,.10,.04,0],goldlizard:[.40,.10,.18,.08,.06,1.5]});
@@ -49706,7 +49708,7 @@ function drawLife287(g,t,lv,still,atlas=lifeArt287,view=[cx,cy,cx+w/zoom,cy+h/zo
   sound("bell",ms+720,1,null,.36);sound("low",ms+740,.7,null,.5);sound("treebell",ms+820,.4,null,.6);sound("bell",ms+1900,.4,null,.34);
   if(!motion.matches){
    sound("bright",ms+2500,.35,null,.6);sound("low",ms+3300,.7,null,.42);
-   SURGE328.forEach(([at,,,k],i)=>{const q=ms+at*1000;sound("splash",q+40,.45+.15*i,null,.62-.05*i);sound("stone"+(1+i),q+20,.55+.12*i,null,.52);sound("low",q,.5+.12*i,null,.5-.04*i);if(i)sound("warpool328".slice(0,0)||"water",q+120,.5,null,.7)});
+   SURGE328.forEach(([at,,,k],i)=>{const q=ms+at*1000;sound("splash",q+40,.45+.15*i,null,.62-.05*i);sound("stone"+(1+i),q+20,.55+.12*i,null,.52);sound("low",q,.5+.12*i,null,.5-.04*i);if(i)sound("rush",q+120,.5,null,.7)});
    sound("splash",ms+6900,.35,null,.9);sound("bright",ms+LIT328*1000,.55,null,.8);sound("treebell",ms+LIT328*1000+160,.5,null,.8);sound("bell",ms+LIT328*1000+300,.4,null,.6)
   }
   setTimeout(()=>{if(rise328===G)runTo324(3,()=>{doorInput320(false);story324.risen()})},motion.matches?700:8700);wake()
@@ -50627,7 +50629,7 @@ function afterBlow328(plan,a){
 function slideIce328(from,contact){
  if(!g.ice328||!from||s.end)return;const p=s.p,dx=Math.sign(p.x-from.x),dy=Math.sign(p.y-from.y);if(!dx&&!dy||Math.max(Math.abs(p.x-from.x),Math.abs(p.y-from.y))>1||!g.ice328[key(p.x,p.y)])return;
  let x=p.x,y=p.y,n=0;while(n<12&&can(x,y,dx,dy)&&!enemyAt(x+dx,y+dy)&&!block325(x+dx,y+dy)&&!partAt222(x+dx,y+dy)){x+=dx;y+=dy;n++;if(!g.ice328[key(x,y)])break}
- if(!n)return;if(SHIELDS[shieldKind()]?.anchor)return;drag328(x,y,Number.isFinite(contact)?contact-battlePaced312(60):performance.now());sound("skid",Math.max(performance.now(),contact||0),.6,x,1.2,y)
+ if(!n)return;if(SHIELDS[shieldKind()]?.anchor)return;drag328(x,y,Number.isFinite(contact)?contact-battlePaced312(60):performance.now());sound("sweep",Math.max(performance.now(),contact||0),.6,x,1.2,y)
 }
 // --- what one sees of it ------------------------------------------------------------------------------
 let iceTile328=null;
@@ -50779,7 +50781,7 @@ function ebb328(plan){
 // --- the jaws -------------------------------------------------------------------------------------------
 function aim328(ebb=false,again=false){
  const p=g.decoy||s.p,hx=Math.max(8,Math.min(12,p.x)),cells=[];for(let y=EDGE328;y<EDGE328+3;y++)if(arenaCell222(hx,y))cells.push([hx,y]);
- seaPlan328("bite328","かみつき",{px:hx,py:Math.min(EDGE328+1,Math.max(EDGE328,p.y)),cells,damageKind:"melee",power:g.parts220[1].power+(seaRage328()?6:0),ebb});sound("dragonroar",performance.now()+battlePaced312(ebb?420:60),.5,10,1.1);if(!ebb)log(again?"竜が、つづけてかみつこうとしている！":"竜が、大きく口を開けた。")
+ seaPlan328("bite328","かみつき",{px:hx,py:Math.min(EDGE328+1,Math.max(EDGE328,p.y)),cells,damageKind:"melee",power:g.parts220[1].power+(seaRage328()?6:0),ebb});sound("roar",performance.now()+battlePaced312(ebb?420:60),.5,10,1.1);if(!ebb)log(again?"竜が、つづけてかみつこうとしている！":"竜が、大きく口を開けた。")
 }
 function bite328(plan){
  const k=g.sea,e=g.parts220[1],p=s.p,{px,cells}=plan;g.plan220=null;const a=foeAttack(e,0,1,{x:px,y:EDGE328+1});a.colossus220=plan;a.move=plan.label;a.mode="titan";a.launch=a.base+battleActor312(230);a.impact=a.launch+battleActor312(150);a.end=a.impact+battleActor312(560);if(counterBeat)turnNoteAt=a.impact;
@@ -50791,7 +50793,8 @@ function bite328(plan){
  // The head needs room: he is thrown to the side out of its way.
  if(lowHead328(p.x,p.y)){const side=[[1,0],[-1,0],[1,1],[-1,1],[0,1],[0,2],[1,2],[-1,2]].map(([u,v])=>[p.x+u,p.y+v]).find(([x,y])=>arenaCell222(x,y)&&y>=EDGE328&&!enemyAt(x,y)&&!block325(x,y)&&!at(p,x,y));if(side)drag328(side[0],side[1],a.impact)}
 }
-function raise328(){const k=g.sea;k.low=0;k.upAt=motionMode.matches?0:performance.now()+battlePaced312(40);k.rest=seaRage328()?0:1;sound("links",k.upAt||performance.now(),.5,10,.8);cancelHold()}
+// It lifts its head once his last blow has landed, never out from under it.
+function raise328(){const k=g.sea;k.low=0;k.upAt=motionMode.matches?0:Math.max(performance.now()+battlePaced312(40),counterBeat?.base||0);k.rest=seaRage328()?0:1;sound("links",k.upAt||performance.now(),.5,10,.8);cancelHold()}
 // --- a hand that has been beaten lets its jewel go dark -----------------------------------------------------
 function dimmed328(i){
  const k=g.sea,j=i>>1;k.dim[j]=s.turn+14;if(g.plan220&&(g.plan220.kind==="tide328"&&!i||g.plan220.kind==="ebb328"&&i)&&!(g.plan220.wave>0)){g.plan220=null;k.glow=0;k.jewel=null}
@@ -50822,7 +50825,7 @@ const mix328=(a,b,q)=>a+(b-a)*q,soft328=q=>{q=clamp01(q);return q*q*(3-2*q)};
 function seaPose328(t){
  const k=g.sea,P=g.parts220,core=P[1],still=motionMode.matches;let v=seaView328;if(!v||v.room!==g)v=seaView328={room:g,t,low:0,hx:10,gape:.1,la:0,lb:0,ua:0,ub:0,da:0,db:0,pull:0,roar:0,born:floorArrival202?.end??performance.now()};
  const next=still?null:actionMovies.findLast(a=>a.colossus220&&t<a.end),a=next&&t>=next.base?next:null,info=next?.colossus220||g.plan220,plan=!a&&info&&t>=(stamp325(info.start,t)||0)?info:null;
- let low=headLow328()&&t>=(stamp325(k.downAt||0,t)||0)?1:0,gape=.10+.05*Math.sin(t/900),pull=0,direct=false,roar=0,hx=headLow328()?k.hx:info?.kind==="bite328"?info.px:10;
+ const stays=!headLow328()&&!still&&v.low>.5&&t<(stamp325(k.upAt||0,t)||0);let low=stays||headLow328()&&t>=(stamp325(k.downAt||0,t)||0)?1:0,gape=.10+.05*Math.sin(t/900),pull=0,direct=false,roar=0,hx=stays||headLow328()?k.hx:info?.kind==="bite328"?info.px:10;
  if(plan?.kind==="bite328"){gape=.85;pull=.55;roar=.3}
  if(a){const w=clamp01((t-a.base)/Math.max(1,a.launch-a.base)),f=clamp01((t-a.launch)/Math.max(1,a.impact-a.launch)),r=clamp01((t-a.impact)/Math.max(1,a.end-a.impact));
   if(info.kind==="bite328"){direct=true;v.snap=t<a.launch?0:t<a.impact?f:1-soft328(r*3);pull=t<a.launch?.55+.6*soft328(w):1.15*(1-f);low=t<a.launch?0:t<a.impact?f*f*(1.35-.35*f):1+.13*Math.sin(Math.min(1,r*2.6)*Math.PI);gape=t<a.impact?1:r<.12?0:.10+.12*Math.sin(r*7);hx=info.px}
@@ -50955,7 +50958,7 @@ function stoneRise328(t){
 // Its last moments: it thrashes, the jewels go out, and the sea takes it back.
 function endSeagod328(h){
  if(!h||motionMode.matches)return;const ms=battlePaced312(3400);h.collapseEnd306=h.start+ms;h.end=h.start+ms+battlePaced312(200);h.dissolveAt306=h.collapseEnd306;h.lock=h.end;h.clearBefore280=true;const K=K325(),B=battlePaced312;
- K.flash(h.start,B(240),"#e6fbff",.55);sound("dragonroar",h.start+B(80),1,10,.7);sound("roar",h.start+B(240),.9,10,.6);sound("shed_crystal",h.start+B(620),.9,8,.8);sound("shed_crystal",h.start+B(900),.9,12,.7);
+ K.flash(h.start,B(240),"#e6fbff",.55);sound("roar",h.start+B(80),1,10,.75);sound("roar",h.start+B(240),.9,10,.6);sound("shed_crystal",h.start+B(620),.9,8,.8);sound("shed_crystal",h.start+B(900),.9,12,.7);
  for(const [i,x] of [[0,8.62],[1,11.38]]){const at0=h.start+B(620+280*i);K.spark(x,EDGE328-1.35,at0,B(620),16,i?["#ffe08a","#fff","#ffb347"]:["#9fdcff","#fff","#4aa6ff"],1.3,.5,2,.10);K.ring(x,EDGE328-1.2,at0,B(520),i?"#ffd257":"#7cc8ff",.2,1.5,.10,2,.8,.3)}
  for(let i=0;i<4;i++){const at0=h.start+B(1500+430*i);sound("splash",at0,.9-.12*i,9+i*.6,.55+.07*i);K.ring(10+[-1.6,1.4,-.4,.3][i],EDGE328-1.62,at0,B(900),"#dff8ff",.4,2.3,.08,2,.26,-.1)}
  const k=g.sea;k.glow=0;k.jewel=null;g.plan220=null
@@ -54629,7 +54632,7 @@ function titanInfo220(){
 function bossAudio221(a){
  const k=a.colossus220.kind;
  const play=(name,at,vol,rate)=>sound(name,at,vol,a.ox,rate,a.oy);
- if(s?.boss221==="seagod"){if(k==="bite328"){play("dragonroar",a.base,.7,.9);play("rush",a.launch,.9,.8);play("bite",a.impact,1,.7);play("maul",a.impact+20,.8,.8)}else{if(!a.colossus220.wave)play("dragonroar",a.base,.8,.7);play("splash",a.launch,1,.55);play("splash",a.impact+60,.8,.8);play("rush",a.launch+30,.8,.5)}return}
+ if(s?.boss221==="seagod"){if(k==="bite328"){play("roar",a.base,.7,.9);play("rush",a.launch,.9,.8);play("bite",a.impact,1,.7);play("maul",a.impact+20,.8,.8)}else{if(!a.colossus220.wave)play("roar",a.base,.8,.7);play("splash",a.launch,1,.55);play("splash",a.impact+60,.8,.8);play("rush",a.launch+30,.8,.5)}return}
  if(s?.boss221==="serpent"){if(k==="breath325"){play("roar",a.base,.7,.8);play("dragonfire",a.launch,1,.82);play("burnblack",a.impact+30,.6,.8)}else if(k==="bite325"){play("links",a.base,.6,.8);play("rush",a.launch,.8,.9);play("bite",a.impact,1,.75);play("maul",a.impact+20,.6,.9)}else play("links",a.base,.7,.62);return}
  if(like328()==="falls"){
   play(k==="wave"?"swish":"roar",a.base,.44,k==="jet"?1.27:.9);
