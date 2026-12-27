@@ -13793,8 +13793,8 @@ function might331(){
  const k=roadKey325(),pool=(k===false||k===true?SKY_TABLE[+k]:SKY_TABLE[k])?.[s.floor]||[],list=pool.map(t=>{const e=skyEnemy(t,{x:0,y:0},-9);if(s.tower)shape325(e,(s.palace?palaceForm328:towerForm325)(s.floor,e.type));return e}).filter(e=>e.maxHp>0&&e.power>0);
  const mean=f=>list.length?list.reduce((n,e)=>n+f(e),0)/list.length:0;return {hp:mean(foeMax)||14,power:mean(foePower)||6}
 }
-// How many times as much as an ordinary foe: life, blow without and with gear brought from home. A blow of the keeper takes a good third of a life.
-const GRADE331={keeper:[6,2.7,3.4],dog:[1.2,1.1,1.1],lion:[4,1.9,2.3]},TYPE331={keeper:"tanuki",dog:"chainhound",lion:"gatelion"};
+// How many times as much as an ordinary foe: life, blow without and with gear brought from home. A blow of the keeper takes about a third of a life.
+const GRADE331={keeper:[6,2.3,2.9],dog:[1.2,1,1],lion:[4,1.8,2.1]},TYPE331={keeper:"tanuki",dog:"chainhound",lion:"gatelion"};
 function shopman(kind,at0,when=0){
  const m=might331(),[a,bare,kitted]=GRADE331[kind],b=s.hard&&!s.palace?kitted:bare,e=skyEnemy(TYPE331[kind],{x:at0.x,y:at0.y},nextFoeId(),"patrol"),hp=Math.round(m.hp*a),power=Math.round(m.power*b);
  Object.assign(e,{hp,maxHp:hp,power,xp:0,alert:9,track:{x:s.p.x,y:s.p.y},hound324:1,shop331:kind,dx:Math.sign(s.p.x-e.x),dy:Math.sign(s.p.y-e.y)});if(!e.dx&&!e.dy)e.dy=1;
@@ -13838,6 +13838,14 @@ function raise331(n,when){
 function packGrows331(){
  if((s.turn-g.robbed331.at)%PACE331||s.end)return;const n=g.enemies.filter(e=>e.hp>0&&e.shop331==="dog").length;if(n<MOST331)releaseDogs331(1,performance.now())
 }
+// Where the others stand in the way, he still comes as near as he can.
+function press331(e,p,way){
+ const near=new Map([[key(p.x,p.y),0]]),line=[p];
+ for(const a of line){const n=near.get(key(a.x,a.y));for(const [dx,dy] of dirs){const x=a.x+dx,y=a.y+dy,k=key(x,y);if(near.has(k)||!way(x,y)||block325(x,y)||!can(a.x,a.y,dx,dy))continue;near.set(k,n+1);line.push({x,y})}}
+ const here=near.get(key(e.x,e.y))??1e9;let best=null;
+ for(const [dx,dy] of dirs){const n=near.get(key(e.x+dx,e.y+dy));if(n<here&&(!best||n<best.n)&&foeStep(e,dx,dy))best={n,dx,dy}}
+ if(best)stepFoe(e,best.dx,best.dy)
+}
 // One turn of one of them. The keeper does two things, but strikes only once.
 function shopTurn331(e,moving,sealed,blind){
  const p=s.p;if(e.sleep){e.sleep--;if(!e.sleep)wakeBeat(e,walk?86:65);return}
@@ -13850,8 +13858,9 @@ function shopTurn331(e,moving,sealed,blind){
   return
  }
  if(blind&&!d)return;
+ const stairs=new Set(usableStairs().map(o=>skyKey(o.q))),way=(x,y)=>at(p,x,y)||!stairs.has(key(x,y)); // nobody of them sits down on the stairs
  for(let n=e.shop331==="keeper"&&!sealed?2:1;n>0&&!s.end&&e.hp>0;n--){
-  if(d){hit(d);return}if(!moving)return;const x=e.x,y=e.y;chase(e,p,null,true);if(at(e,x,y)||e.caughtAt===s.turn)return;d=near()
+  if(d){hit(d);return}if(!moving)return;const x=e.x,y=e.y;chase(e,p,way,true);if(at(e,x,y)&&dist(e,p)>1&&e.caughtAt!==s.turn)press331(e,p,way);if(at(e,x,y)||e.caughtAt===s.turn)return;d=near()
  }
 }
 // --- the shop's own mark, so that its people are told from their like: the bell on the purple cloth of the keeper ---
